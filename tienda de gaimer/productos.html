@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Productos - Pink Gamer</title>
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- BANNER -->
+
+  <div class="encabezado">
+    <img src="complemento2.png" alt="Banner Pink Gamer">
+  </div>
+
+  <!-- ENCABEZADO -->
+
+  <header>
+
+    <h2>? PINK GAMER</h2>
+
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="ofertas.html">OFERTAS</a>
+      <a href="contactos.html">CONTACTOS</a>
+    </nav>
+
+    <button
+      type="button"
+      class="carrito"
+      onclick="verCarrito()">
+
+      ?? CARRITO
+      (<span id="cantidad">0</span>)
+
+    </button>
+
+  </header>
+
+  <!-- PRODUCTOS -->
+
+  <main class="contenido">
+
+    <h1>NUESTROS PRODUCTOS ??</h1>
+
+    <div class="grid">
+
+      <!-- PRODUCTO 1 -->
+
+      <article class="producto">
+
+        <img src="audifonos2.png" alt="Audífonos gamer">
+
+        <h2>Audífonos Gamer</h2>
+
+        <p>Sonido de alta calidad.</p>
+
+        <h3>$120.000</h3>
+
+        <button
+          class="boton"
+          type="button"
+          onclick="agregar('Audífonos Gamer', 120000)">
+
+          AGREGAR AL CARRITO
+
+        </button>
+
+      </article>
+
+      <!-- PRODUCTO 2 -->
+
+      <article class="producto">
+
+        <img src="teclado3.jpg" alt="Teclado RGB">
+
+        <h2>Teclado RGB</h2>
+
+        <p>Iluminación gamer.</p>
+
+        <h3>$150.000</h3>
+
+        <button
+          class="boton"
+          type="button"
+          onclick="agregar('Teclado RGB', 150000)">
+
+          AGREGAR AL CARRITO
+
+        </button>
+
+      </article>
+
+      <!-- PRODUCTO 3 -->
+
+      <article class="producto">
+
+        <img src="maus.jpg" alt="Mouse gamer">
+
+        <h2>Mouse Gamer</h2>
+
+        <p>Precisión y velocidad.</p>
+
+        <h3>$80.000</h3>
+
+        <button
+          class="boton"
+          type="button"
+          onclick="agregar('Mouse Gamer', 80000)">
+
+          AGREGAR AL CARRITO
+
+        </button>
+
+      </article>
+
+      <!-- PRODUCTO 4 -->
+
+      <article class="producto">
+
+        <img src="silla.jpg" alt="Silla gamer">
+
+        <h2>Silla Gamer</h2>
+
+        <p>Comodidad y estilo.</p>
+
+        <h3>$450.000</h3>
+
+        <button
+          class="boton"
+          type="button"
+          onclick="agregar('Silla Gamer', 450000)">
+
+          AGREGAR AL CARRITO
+
+        </button>
+
+      </article>
+
+    </div>
+
+    <!-- CAJA DEL CARRITO -->
+
+    <section class="caja-carrito" id="carrito">
+
+      <h2>?? Tu carrito de compras</h2>
+
+      <p id="mensaje-vacio" class="vacio">
+        Todavía no has agregado productos.
+      </p>
+
+      <ul id="lista-carrito"></ul>
+
+      <p class="total-carrito">
+        Total:
+        <span id="total">$0</span>
+      </p>
+
+      <button
+        type="button"
+        class="btn-vaciar-carrito"
+        onclick="vaciarCarrito()">
+
+        Vaciar carrito
+
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PAGINA -->
+
+  <footer>
+    <p>? PINK GAMER © 2026 ?</p>
+  </footer>
+
+  <!-- JAVASCRIPT DEL CARRITO -->
+
+  <script>
+
+    let carrito = [];
+
+    // FORMATO DE PESOS COLOMBIANOS
+
+    const formatoPeso = (valor) => {
+      return "$" + valor.toLocaleString("es-CO");
+    };
+
+    // AGREGAR PRODUCTOS
+
+    function agregar(nombre, precio) {
+
+      const productoExistente = carrito.find(
+        item => item.nombre === nombre
+      );
+
+      if (productoExistente) {
+
+        productoExistente.cantidad++;
+
+      } else {
+
+        carrito.push({
+          nombre: nombre,
+          precio: precio,
+          cantidad: 1
+        });
+
+      }
+
+      actualizarCarrito();
+
+    }
+
+    // QUITAR PRODUCTOS
+
+    function quitar(nombre) {
+
+      carrito = carrito.filter(
+        item => item.nombre !== nombre
+      );
+
+      actualizarCarrito();
+
+    }
+
+    // VACIAR TODO EL CARRITO
+
+    function vaciarCarrito() {
+
+      carrito = [];
+
+      actualizarCarrito();
+
+    }
+
+    // IR A LA CAJA DEL CARRITO
+
+    function verCarrito() {
+
+      document.getElementById("carrito").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
+    // ACTUALIZAR CARRITO
+
+    function actualizarCarrito() {
+
+      const lista = document.getElementById("lista-carrito");
+
+      const cantidad = document.getElementById("cantidad");
+
+      const totalElemento = document.getElementById("total");
+
+      const mensajeVacio = document.getElementById("mensaje-vacio");
+
+      lista.innerHTML = "";
+
+      // CONTAR PRODUCTOS
+
+      const cantidadTotal = carrito.reduce(
+        (suma, item) => suma + item.cantidad,
+        0
+      );
+
+      // CALCULAR TOTAL
+
+      const total = carrito.reduce(
+        (suma, item) => suma + item.precio * item.cantidad,
+        0
+      );
+
+      cantidad.textContent = cantidadTotal;
+
+      totalElemento.textContent = formatoPeso(total);
+
+      // MENSAJE CUANDO ESTA VACIO
+
+      mensajeVacio.style.display =
+        carrito.length === 0 ? "block" : "none";
+
+      // MOSTRAR PRODUCTOS EN EL CARRITO
+
+      carrito.forEach(item => {
+
+        const li = document.createElement("li");
+
+        li.className = "item-carrito";
+
+        const info = document.createElement("div");
+
+        info.className = "item-info";
+
+        info.textContent = item.nombre;
+
+        const detalle = document.createElement("small");
+
+        detalle.textContent =
+          item.cantidad + " × " +
+          formatoPeso(item.precio) + " = " +
+          formatoPeso(item.cantidad * item.precio);
+
+        info.appendChild(detalle);
+
+        // BOTON QUITAR
+
+        const botonQuitar = document.createElement("button");
+
+        botonQuitar.type = "button";
+
+        botonQuitar.className = "btn-quitar";
+
+        botonQuitar.textContent = "Quitar";
+
+        botonQuitar.addEventListener("click", function() {
+          quitar(item.nombre);
+        });
+
+        li.appendChild(info);
+
+        li.appendChild(botonQuitar);
+
+        lista.appendChild(li);
+
+      });
+
+    }
+
+    // INICIAR CARRITO
+
+    actualizarCarrito();
+
+  </script>
+
+</body>
+</html>

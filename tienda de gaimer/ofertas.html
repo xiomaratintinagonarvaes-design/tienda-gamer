@@ -1,0 +1,335 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inicio - Pink Gamer</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #100818;
+    color: white;
+}
+
+.encabezado img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+}
+
+header {
+    background: #241330;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid #c026d3;
+}
+
+header h2 {
+    color: #ff70c5;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #d8b4fe;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff70c5;
+}
+
+.carrito {
+    background: linear-gradient(45deg, #ec4899, #9333ea);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px #c026d3;
+}
+
+.portada {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #100818, #351047, #100818);
+}
+
+.portada h1 {
+    color: #ff70c5;
+    font-size: 45px;
+    text-shadow: 0 0 15px #c026d3;
+}
+
+.portada p {
+    color: #d8b4fe;
+    font-size: 20px;
+}
+
+.boton {
+    display: inline-block;
+    background: linear-gradient(45deg, #ec4899, #9333ea);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    box-shadow: 0 0 12px #9333ea;
+}
+
+.boton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #ff70c5;
+}
+
+.contenido {
+    padding: 35px;
+}
+
+h2.titulo {
+    text-align: center;
+    color: #ff70c5;
+    text-shadow: 0 0 10px #c026d3;
+}
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.categoria {
+    background: #241330;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid #9333ea;
+    box-shadow: 0 0 12px #6b21a8;
+}
+
+.categoria img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.categoria h3 {
+    color: #ff70c5;
+}
+
+.categoria p {
+    color: #d8b4fe;
+}
+
+.ofertas {
+    background: #1c1028;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 2px solid #9333ea;
+    border-bottom: 2px solid #9333ea;
+}
+
+.ofertas h2 {
+    color: #ff70c5;
+}
+
+.ofertas p {
+    color: #d8b4fe;
+}
+
+footer {
+    background: #241330;
+    text-align: center;
+    padding: 25px;
+    color: #ff70c5;
+    border-top: 2px solid #c026d3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANNER -->
+<div class="encabezado">
+    <img src="complemento2.png" alt="Banner Pink Gamer">
+</div>
+
+<!-- MENU -->
+<header>
+
+    <h2>? PINK GAMER</h2>
+
+    <nav>
+        <a href="index.html">INICIO</a>
+        <a href="productos.html">PRODUCTOS</a>
+        <a href="ofertas.html">OFERTAS</a>
+        <a href="contactos.html">CONTACTOS</a>
+    </nav>
+
+    <button class="carrito" onclick="irOfertas()">
+        ?? CARRITO
+        (<span id="cantidad">0</span>)
+    </button>
+
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+
+    <h1>BIENVENIDA A PINK GAMER</h1>
+
+    <p>
+        Tu mundo gamer está aquí.
+        Encuentra los mejores accesorios,
+        productos y ofertas especiales.
+    </p>
+
+    <a href="productos.html" class="boton">
+        VER PRODUCTOS
+    </a>
+
+</section>
+
+<!-- CATEGORIAS -->
+<section class="contenido">
+
+    <h2 class="titulo">
+        ?? NUESTROS PRODUCTOS
+    </h2>
+
+    <div class="categorias">
+
+        <div class="categoria">
+
+            <img src="teclado2.jpg" alt="Teclado Gamer">
+
+            <h3>TECLADOS GAMER</h3>
+
+            <p>
+                Teclados RGB para mejorar
+                tu experiencia de juego.
+            </p>
+
+            <a href="productos.html" class="boton">
+                VER MÁS
+            </a>
+
+        </div>
+
+        <div class="categoria">
+
+            <img src="auidifonos3.png" alt="Audífonos Gamer">
+
+            <h3> AUDÍFONOS GAMER </h3>
+
+            <p>
+                Escucha cada detalle
+                de tus juegos favoritos.
+            </p>
+
+            <a href="productos.html" class="boton">
+                VER MÁS
+            </a>
+
+        </div>
+
+        <div class="categoria">
+
+            <img src="maus.jpg" alt="Mouse Gamer">
+
+            <h3>MOUSE GAMER</h3>
+
+            <p>
+                Precisión y velocidad
+                para tus partidas.
+            </p>
+
+            <a href="productos.html" class="boton">
+                VER MÁS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OFERTAS -->
+<section class="ofertas">
+
+    <h2>?? OFERTAS ESPECIALES</h2>
+
+    <p>
+        Aprovecha nuestros descuentos
+        y encuentra tus accesorios favoritos.
+    </p>
+
+    <a href="ofertas.html" class="boton">
+        VER OFERTAS
+    </a>
+
+</section>
+
+<!-- PIE DE PAGINA -->
+<footer>
+
+    <h3>? PINK GAMER ?</h3>
+
+    <p>
+        Tu tienda gamer favorita.
+    </p>
+
+    <p>
+        © 2026 Pink Gamer
+    </p>
+
+</footer>
+
+<script>
+function irOfertas() {
+    window.location.href = "ofertas.html#carrito";
+}
+
+// Mostrar cantidad de productos guardados
+function actualizarCantidad() {
+
+    let carrito = [];
+
+    try {
+        carrito = JSON.parse(
+            localStorage.getItem("pinkGamerCarrito")
+        ) || [];
+    } catch (error) {
+        carrito = [];
+    }
+
+    let cantidadTotal = carrito.reduce(
+        (suma, producto) => suma + producto.cantidad,
+        0
+    );
+
+    document.getElementById("cantidad").textContent =
+        cantidadTotal;
+}
+
+actualizarCantidad();
+</script>
+
+</body>
+</html>
